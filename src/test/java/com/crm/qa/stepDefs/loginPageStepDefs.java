@@ -1,13 +1,13 @@
 package com.crm.qa.stepDefs;
 
 
+import com.crm.qa.base.DriverManager;
 import com.crm.qa.base.TestBase;
 import com.crm.qa.pages.HomePage;
 import com.crm.qa.pages.LoginPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.slf4j.Logger;
 
 
 public class loginPageStepDefs extends TestBase {
@@ -21,6 +21,7 @@ public class loginPageStepDefs extends TestBase {
     @Given("^Login page url$")
     public void login_page_url_open() throws Throwable {
         initialization();
+        System.out.format("Thread ID login .", Thread.currentThread().getId());
 
     }
 
@@ -37,7 +38,7 @@ public class loginPageStepDefs extends TestBase {
 
     @Then("^close application$")
     public void closeApp() {
-        driver.close();
+        DriverManager.getDriver().close();
     }
 
 }

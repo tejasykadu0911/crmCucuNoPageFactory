@@ -2,6 +2,7 @@ package com.crm.qa.stepDefs;
 
 
 
+import com.crm.qa.base.DriverManager;
 import com.crm.qa.base.TestBase;
 import com.crm.qa.pages.HomePage;
 import com.crm.qa.pages.LoginPage;
@@ -9,8 +10,6 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import static com.crm.qa.base.TestBase.initialization;
 
 public class HomePageStepDefs extends TestBase {
     LoginPage loginPage;
@@ -29,6 +28,8 @@ public class HomePageStepDefs extends TestBase {
 
         System.out.println("homePage " +homePage.getPageTitle());
 
+        System.out.format("Thread ID homepage .", Thread.currentThread().getId());
+
     }
 
     @When("^verify usernamelabel$")
@@ -45,7 +46,7 @@ public class HomePageStepDefs extends TestBase {
 
     @Then("^close home application$")
     public void closeApp() throws Throwable {
-        driver.close();
+        DriverManager.getDriver().close();
     }
 
 }
