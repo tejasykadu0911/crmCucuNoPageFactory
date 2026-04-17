@@ -3,7 +3,6 @@ package com.crm.qa.pages;
 import com.crm.qa.base.DriverManager;
 import com.crm.qa.base.TestBase;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 
 public class HomePage extends TestBase {
 
@@ -13,15 +12,15 @@ public class HomePage extends TestBase {
 
 
     public String getPageTitle(){
-        return driver.getTitle();
+        return DriverManager.getDriver().getTitle();
     }
 
     public boolean verifyUsernameLabelDisplayed(){
-        return driver.findElement(userNameLabel).isDisplayed();
+        return DriverManager.getDriver().findElement(userNameLabel).isDisplayed();
     }
 
     public void clickOnContacts(){
-        driver.findElement(contactsLink).click();
+        DriverManager.getDriver().findElement(contactsLink).click();
     }
 
 }
